@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="mk">
+<html lang="sr-Latn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Како работи млазен мотор</title>
-<meta name="claude:search" content="Интерактивен приказ на турбофан млазен мотор во пресек: вентилатор, компресор, комора за согорување, турбина и млазник. Воздухот тече низ моторот, лопатките се вртат, а бојата покажува како се загрева. Со лостот за гас се менуваат вртежите, потисокот и температурата, а со клик на дел се чита објаснување. Jet engine / turbofan explainer.">
+<title>Kako radi mlazni motor</title>
+<meta name="claude:search" content="Interaktivni prikaz turbofen mlaznog motora u preseku: ventilator, kompresor, komora za sagorevanje, turbina i mlaznik. Vazduh teče kroz motor, lopatice se okreću, a boja pokazuje kako se zagreva. Ručicom za gas se menjaju obrtaji, potisak i temperatura, a klikom na deo čita se objašnjenje. Jet engine / turbofan explainer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -93,15 +93,15 @@ aside .fact b{font:700 26px Unbounded,sans-serif;display:block;color:var(--heat)
 <div class="wrap">
 <header>
 <div>
-<h1>Како работи млазен мотор</h1>
-<p class="lead">Турбофан моторот вшмукува воздух, го стиска, во него согорува гориво и го исфрла назад многу побрзо отколку што влегол. Таа разлика во брзината е потисокот што го турка авионот напред.</p>
+<h1>Kako radi mlazni motor</h1>
+<p class="lead">Turbofen motor usisava vazduh, sabija ga, u njemu sagoreva gorivo i izbacuje ga unazad mnogo brže nego što je ušao. Ta razlika u brzini je potisak koji gura avion napred.</p>
 </div>
 </header>
 
 <div class="hero">
 <div>
 <div class="stage-wrap">
-<svg id="eng" viewBox="0 0 1000 440" role="img" aria-label="Пресек на турбофан мотор со проток на воздух">
+<svg id="eng" viewBox="0 0 1000 440" role="img" aria-label="Presek turbofen motora sa protokom vazduha">
 <defs>
 <linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m1)"/><stop offset="1" style="stop-color:var(--m2)"/></linearGradient>
 <linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m2)"/><stop offset="1" style="stop-color:var(--m3)"/></linearGradient>
@@ -117,23 +117,23 @@ aside .fact b{font:700 26px Unbounded,sans-serif;display:block;color:var(--heat)
 </div>
 <div class="ctrl">
 <div class="thr">
-<label for="thr">Лост за гас <span id="thrTxt">Крстарење</span></label>
+<label for="thr">Ručica za gas <span id="thrTxt">Krstarenje</span></label>
 <input id="thr" type="range" min="0" max="100" value="70">
 </div>
-<div class="presets" role="group" aria-label="Режими">
-<button data-p="0">Празен од</button>
-<button data-p="70">Крстарење</button>
-<button data-p="100">Полетување</button>
+<div class="presets" role="group" aria-label="Režimi">
+<button data-p="0">Prazan hod</button>
+<button data-p="70">Krstarenje</button>
+<button data-p="100">Poletanje</button>
 </div>
-<button id="play" aria-pressed="false">Пауза</button>
+<button id="play" aria-pressed="false">Pauza</button>
 </div>
 <div class="read">
-<div><b id="rN1">–</b><span>Вртежи на вентилаторот N1</span></div>
-<div><b id="rT">–</b><span>Потисок</span></div>
-<div><b id="rE">–</b><span>Температура на издувните гасови</span></div>
-<div><b id="rF">–</b><span>Потрошувачка на гориво</span></div>
+<div><b id="rN1">–</b><span>Obrtaji ventilatora N1</span></div>
+<div><b id="rT">–</b><span>Potisak</span></div>
+<div><b id="rE">–</b><span>Temperatura izduvnih gasova</span></div>
+<div><b id="rF">–</b><span>Potrošnja goriva</span></div>
 </div>
-<p class="note">Бројките се приближни, за мотор од класата на патнички авион со еден коридор (~130 kN на полетување).</p>
+<p class="note">Brojke su približne, za motor iz klase putničkog aviona sa jednim prolazom (~130 kN pri poletanju).</p>
 </div>
 
 <aside id="info" aria-live="polite">
@@ -141,7 +141,7 @@ aside .fact b{font:700 26px Unbounded,sans-serif;display:block;color:var(--heat)
 <h3 id="iTitle"></h3>
 <p id="iText"></p>
 <p class="fact" id="iFact"></p>
-<div class="nav"><button id="prev">Претходно</button><button id="next">Следно</button></div>
+<div class="nav"><button id="prev">Prethodno</button><button id="next">Sledeće</button></div>
 </aside>
 </div>
 </div>
@@ -149,38 +149,38 @@ aside .fact b{font:700 26px Unbounded,sans-serif;display:block;color:var(--heat)
 
 <section class="band" style="padding-top:0">
 <div class="wrap">
-<h2>Пет чекори: вшмукај, стисни, запали, издувај</h2>
+<h2>Pet koraka: usisaj, sabij, zapali, izduvaj</h2>
 <div class="steps" id="steps"></div>
 </div>
 </section>
 
 <section class="band dark">
 <div class="wrap">
-<h2>Притисокот и температурата низ јадрото</h2>
-<p class="lead" style="margin-top:0;margin-bottom:24px">Компресорот го зголемува притисокот околу 40 пати. Горењето додава топлина, турбината ја зема назад потребната енергија за да го врти компресорот, а остатокот станува млаз.</p>
+<h2>Pritisak i temperatura kroz jezgro</h2>
+<p class="lead" style="margin-top:0;margin-bottom:24px">Kompresor povećava pritisak oko 40 puta. Sagorevanje dodaje toplotu, turbina uzima nazad energiju potrebnu da okreće kompresor, a ostatak postaje mlaz.</p>
 <div class="cols chart">
-<div><h3>Притисок (бар)</h3><div id="cP"></div></div>
-<div><h3>Температура (°C)</h3><div id="cT"></div></div>
+<div><h3>Pritisak (bar)</h3><div id="cP"></div></div>
+<div><h3>Temperatura (°C)</h3><div id="cT"></div></div>
 </div>
-<p class="note" style="margin-top:20px">Приближни вредности при полетување, на ниво на морето.</p>
+<p class="note" style="margin-top:20px">Približne vrednosti pri poletanju, na nivou mora.</p>
 </div>
 </section>
 
 <section class="band">
 <div class="wrap">
-<h2>Две вратила, една машина</h2>
-<p class="lead" style="margin-top:0">Во моторот се вртат две вратила, едно во друго, со различна брзина. Секоја турбина го врти делот пред неа со кој е поврзана.</p>
+<h2>Dve osovine, jedna mašina</h2>
+<p class="lead" style="margin-top:0">U motoru se okreću dve osovine, jedna u drugoj, različitim brzinama. Svaka turbina okreće deo ispred sebe sa kojim je povezana.</p>
 <div class="spools">
-<div style="--c:var(--lp)"><strong>Нископритисно вратило</strong><p>Турбината на низок притисок (последните степени) го врти големиот вентилатор и првите степени на компресорот. Се врти побавно, за врвовите на вентилаторот да не надминат звучна брзина премногу.</p></div>
-<div style="--c:var(--hp)"><strong>Високопритисно вратило</strong><p>Турбината на висок притисок, веднаш зад комората, го врти компресорот на висок притисок. Ова вратило е пократко, полесно и се врти многу побрзо.</p></div>
+<div style="--c:var(--lp)"><strong>Niskopritisna osovina</strong><p>Turbina niskog pritiska (poslednji stepeni) okreće veliki ventilator i prve stepene kompresora. Okreće se sporije, da vrhovi lopatica ventilatora ne bi previše prešli brzinu zvuka.</p></div>
+<div style="--c:var(--hp)"><strong>Visokopritisna osovina</strong><p>Turbina visokog pritiska, odmah iza komore, okreće kompresor visokog pritiska. Ova osovina je kraća, lakša i okreće se mnogo brže.</p></div>
 </div>
 <div class="figs" style="margin-top:48px">
-<div><b>~10 : 1</b><p>Бајпас однос: на секој килограм воздух низ јадрото, околу десет минуваат покрај него.</p></div>
-<div><b>~80 %</b><p>Од потисокот доаѓа од вентилаторот и бајпас воздухот, а не од врелиот млаз.</p></div>
-<div><b>~40 : 1</b><p>Вкупен однос на притисок помеѓу влезот и излезот од компресорот.</p></div>
-<div><b>~1500 °C</b><p>Гасови на влезот во турбината, над точката на топење на легурите. Лопатките се ладат со воздух од компресорот.</p></div>
+<div><b>~10 : 1</b><p>Bajpas odnos: na svaki kilogram vazduha kroz jezgro, oko deset prolazi pored njega.</p></div>
+<div><b>~80 %</b><p>Potiska dolazi od ventilatora i bajpas vazduha, a ne od vrelog mlaza.</p></div>
+<div><b>~40 : 1</b><p>Ukupan odnos pritisaka između ulaza i izlaza iz kompresora.</p></div>
+<div><b>~1500 °C</b><p>Gasovi na ulazu u turbinu, iznad tačke topljenja legura. Lopatice se hlade vazduhom iz kompresora.</p></div>
 </div>
-<p class="note" style="margin-top:20px">Приближни вредности за модерни турбофан мотори на патнички авиони.</p>
+<p class="note" style="margin-top:20px">Približne vrednosti za moderne turbofen motore putničkih aviona.</p>
 </div>
 </section>
 
@@ -201,27 +201,27 @@ const band=(inner,outer,x0,x1,sign,step=5)=>{const top=[],bot=[];for(let x=x0;x<
 
 // stages
 const S=[
- {n:'Вентилатор',x0:40,x1:180,short:'Вшмукува огромна количина воздух',
-  t:'Големиот преден вентилатор вшмукува стотици килограми воздух во секунда. Само мал дел оди во јадрото; поголемиот дел минува околу него низ бајпас каналот и дава најголем дел од потисокот. Затоа модерните мотори се потивки и поштедливи.',
-  f:['~10 : 1','воздух околу јадрото наспроти низ него']},
- {n:'Компресор',x0:180,x1:475,short:'Стиска го воздухот',
-  t:'Десетина редови ротирачки и неподвижни лопатки го туркаат воздухот во сè потесен простор. Ротирачките лопатки му даваат брзина, неподвижните ја претвораат брзината во притисок. Само од стискањето воздухот се загрева на околу 600 °C.',
-  f:['~40×','поголем притисок на излезот']},
- {n:'Комора за согорување',x0:475,x1:570,short:'Гориво + воздух = топлина',
-  t:'Во стиснатиот воздух се вбризгува керозин кој гори непрекинато, како пламен на шпорет кој никогаш не се гаси. Притисокот останува речиси ист, но температурата скока, а гасот се шири и забрзува.',
-  f:['~1500 °C','на излезот од комората']},
- {n:'Турбина',x0:570,x1:760,short:'Ја враќа енергијата назад',
-  t:'Врелите гасови удираат во турбинските лопатки и ги вртат. Првите степени го вртат компресорот на висок притисок, а задните го вртат вентилаторот, преку две вратила едно во друго. Тука гасот губи притисок и температура.',
-  f:['~15 000','вртежи во минута на високопритисното вратило']},
- {n:'Млазник',x0:760,x1:1000,short:'Брз млаз назад, авион напред',
-  t:'Остатокот од енергијата излегува како брз млаз, заедно со ладниот бајпас воздух. Моторот го турка воздухот назад, а воздухот го турка моторот напред: трет Њутнов закон. Потисокот зависи од тоа колку воздух и колку побрзо излегува.',
-  f:['~80 %','од потисокот е од ладниот бајпас воздух']}
+ {n:'Ventilator',x0:40,x1:180,short:'Usisava ogromnu količinu vazduha',
+  t:'Veliki prednji ventilator usisava stotine kilograma vazduha u sekundi. Samo mali deo ide u jezgro; veći deo prolazi oko njega kroz bajpas kanal i daje najveći deo potiska. Zato su moderni motori tiši i štedljiviji.',
+  f:['~10 : 1','vazduha oko jezgra naspram kroz njega']},
+ {n:'Kompresor',x0:180,x1:475,short:'Sabija vazduh',
+  t:'Desetak redova rotirajućih i nepokretnih lopatica gura vazduh u sve uži prostor. Rotirajuće lopatice mu daju brzinu, nepokretne pretvaraju brzinu u pritisak. Samo od sabijanja vazduh se zagreva na oko 600 °C.',
+  f:['~40×','veći pritisak na izlazu']},
+ {n:'Komora za sagorevanje',x0:475,x1:570,short:'Gorivo + vazduh = toplota',
+  t:'U sabijeni vazduh se ubrizgava kerozin koji gori neprekidno, kao plamen šporeta koji se nikad ne gasi. Pritisak ostaje skoro isti, ali temperatura skače, a gas se širi i ubrzava.',
+  f:['~1500 °C','na izlazu iz komore']},
+ {n:'Turbina',x0:570,x1:760,short:'Vraća energiju nazad',
+  t:'Vreli gasovi udaraju u lopatice turbine i okreću ih. Prvi stepeni okreću kompresor visokog pritiska, a zadnji okreću ventilator, preko dve osovine jedna u drugoj. Ovde gas gubi pritisak i temperaturu.',
+  f:['~15 000','obrtaja u minuti visokopritisne osovine']},
+ {n:'Mlaznik',x0:760,x1:1000,short:'Brz mlaz nazad, avion napred',
+  t:'Ostatak energije izlazi kao brz mlaz, zajedno sa hladnim bajpas vazduhom. Motor gura vazduh unazad, a vazduh gura motor napred: treći Njutnov zakon. Potisak zavisi od toga koliko vazduha izlazi i koliko je brži nego na ulazu.',
+  f:['~80 %','potiska daje hladni bajpas vazduh']}
 ];
 
 // stage zones + labels
 const zg=document.getElementById('zones');
 S.forEach((s,i)=>{const g=el('g',{class:'zone',tabindex:0,role:'button','aria-label':s.n},zg);el('rect',{x:s.x0,y:10,width:s.x1-s.x0,height:420,rx:8},g);
- const t=el('text',{x:(s.x0+s.x1)/2,y:30,'text-anchor':'middle'},g);t.textContent=s.n==='Комора за согорување'?'Комора':s.n;
+ const t=el('text',{x:(s.x0+s.x1)/2,y:30,'text-anchor':'middle'},g);t.textContent=s.n==='Komora za sagorevanje'?'Komora':s.n;
  g.addEventListener('click',()=>pick(i));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i);}});s.g=g;});
 
 // body
@@ -264,9 +264,9 @@ R.forEach(r=>{r.l=[];for(let i=0;i<r.n;i++)r.l.push(el('line',{x1:r.x,x2:r.x,str
 // in-place labels
 const lg=document.getElementById('labels');
 const lab=(x,y,txt,c,anchor='start')=>{const t=el('text',{x,y,class:'tag',fill:c,'text-anchor':anchor},lg);t.textContent=txt;};
-lab(120,428,'Бајпас воздух (ладен)','var(--air)');
-lab(690,CY+150,'Нископритисно вратило','var(--lp)','middle');
-lab(435,CY+186,'Високопритисно вратило','var(--hp)','middle');
+lab(120,428,'Bajpas vazduh (hladan)','var(--air)');
+lab(690,CY+150,'Niskopritisna osovina','var(--lp)','middle');
+lab(435,CY+186,'Visokopritisna osovina','var(--hp)','middle');
 
 // particles
 const PG=el('g',{});
@@ -290,7 +290,7 @@ stepsEl.innerHTML=S.map((s,i)=>`<button data-i="${i}"><i>${i+1}</i><strong>${s.n
 stepsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);document.getElementById('eng').scrollIntoView({behavior:'smooth',block:'center'});}});
 
 function pick(i){st.stage=(i+S.length)%S.length;const s=S[st.stage];
- document.getElementById('iNum').textContent=`Чекор ${st.stage+1} од ${S.length}`;
+ document.getElementById('iNum').textContent=`Korak ${st.stage+1} od ${S.length}`;
  document.getElementById('iTitle').textContent=s.n;document.getElementById('iText').textContent=s.t;
  const f=document.getElementById('iFact');f.innerHTML='';const b=document.createElement('b');b.textContent=s.f[0];f.append(b,s.f[1]);
  S.forEach((z,j)=>z.g.classList.toggle('on',j===st.stage));
@@ -299,15 +299,15 @@ document.getElementById('prev').onclick=()=>pick(st.stage-1);
 document.getElementById('next').onclick=()=>pick(st.stage+1);
 
 function setT(v){st.t=+v;thr.value=st.t;const k=st.t/100;
- document.getElementById('thrTxt').textContent=k<.25?'Празен од':k<.85?'Крстарење':'Полетување';
+ document.getElementById('thrTxt').textContent=k<.25?'Prazan hod':k<.85?'Krstarenje':'Poletanje';
  document.getElementById('rN1').textContent=Math.round(22+78*k)+' %';
  document.getElementById('rT').textContent=Math.round(130*(.04+.96*k**1.8))+' kN';
  document.getElementById('rE').textContent=Math.round(450+450*k)+' °C';
- document.getElementById('rF').textContent=(Math.round((400+4200*k**1.5)/10)*10).toLocaleString('mk-MK')+' kg/h';
+ document.getElementById('rF').textContent=(Math.round((400+4200*k**1.5)/10)*10).toLocaleString('sr-Latn-RS')+' kg/h';
  flames.forEach(f=>{f.setAttribute('rx',14+26*k);f.setAttribute('cx',500+12*k);f.setAttribute('opacity',.45+.55*k);});}
 thr.addEventListener('input',e=>setT(e.target.value));
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setT(b.dataset.p));
-function setRun(r){st.run=r;play.textContent=r?'Пауза':'Пушти';play.setAttribute('aria-pressed',String(!r));if(r)requestAnimationFrame(loop);}
+function setRun(r){st.run=r;play.textContent=r?'Pauza':'Pusti';play.setAttribute('aria-pressed',String(!r));if(r)requestAnimationFrame(loop);}
 play.onclick=()=>setRun(!st.run);
 
 let aLP=0,aHP=0,last=0;
@@ -325,10 +325,10 @@ function draw(dt){const k=st.t/100;
 function loop(ts){if(!st.run){last=0;return;}const dt=last?Math.min(3,(ts-last)/16.7):1;last=ts;draw(dt);requestAnimationFrame(loop);}
 
 // station charts
-const stn=['Влез','По вентилаторот','По компресорот','По комората','По турбина ВП','По турбина НП','Млазник'];
+const stn=['Ulaz','Posle ventilatora','Posle kompresora','Posle komore','Posle turbine VP','Posle turbine NP','Mlaznik'];
 const pr=[1,1.6,40,38,9,1.8,1], te=[15,55,600,1500,1000,650,600];
-const bars=(vals,max,unit,colf)=>stn.map((n,i)=>`<div class="row"><span>${n}</span><div class="bar" style="width:${Math.max(1.5,vals[i]/max*70)}%;background:${colf(i)}"><em>${vals[i].toLocaleString('mk-MK')} ${unit}</em></div></div>`).join('');
-document.getElementById('cP').innerHTML=bars(pr,40,'бар',()=>'#5b9dff');
+const bars=(vals,max,unit,colf)=>stn.map((n,i)=>`<div class="row"><span>${n}</span><div class="bar" style="width:${Math.max(1.5,vals[i]/max*70)}%;background:${colf(i)}"><em>${vals[i].toLocaleString('sr-Latn-RS')} ${unit}</em></div></div>`).join('');
+document.getElementById('cP').innerHTML=bars(pr,40,'bar',()=>'#5b9dff');
 document.getElementById('cT').innerHTML=bars(te,1500,'°C',i=>col(te[i]));
 
 setT(st.t);pick(st.stage);draw(0);setRun(st.run);
