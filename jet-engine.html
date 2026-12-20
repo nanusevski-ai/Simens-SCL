@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Како работи млазен мотор</title>
+<meta name="claude:search" content="Интерактивен приказ на турбофан млазен мотор во пресек: вентилатор, компресор, комора за согорување, турбина и млазник. Воздухот тече низ моторот, лопатките се вртат, а бојата покажува како се загрева. Со лостот за гас се менуваат вртежите, потисокот и температурата, а со клик на дел се чита објаснување. Jet engine / turbofan explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1316);--ink:light-dark(#0d1b2a,#e9eef3);--mute:light-dark(#4d5b6a,#9eabb8);
+--air:light-dark(#1d6fe0,#5b9dff);--heat:#ff4a1c;--lp:light-dark(#1d6fe0,#5b9dff);--hp:light-dark(#d1340f,#ff6a3d);
+--m1:light-dark(#e9edf1,#3a434c);--m2:light-dark(#b9c2cb,#232a31);--m3:light-dark(#7f8b97,#59636d);--hub:light-dark(#3a4550,#151a1f);
+--line:light-dark(#d5dbe1,#2a323a);--panel:light-dark(#f2f5f8,#161c21);--duct:light-dark(#f6f9fc,#12181d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;margin:0;font-weight:700}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:16ch}
+h2{font-size:clamp(24px,3vw,36px);margin-bottom:18px}
+h3{font-size:19px;font-weight:500}
+p{margin:0}
+.lead{font-size:17px;max-width:62ch;color:var(--mute);margin-top:14px}
+header{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:24px}
+@media(min-width:1000px){.hero{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}}
+.stage-wrap{background:var(--duct);border-radius:14px;padding:8px 0;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+.zone{cursor:pointer}
+.zone rect{fill:var(--heat);opacity:0;transition:opacity .2s}
+.zone:hover rect{opacity:.06}
+.zone.on rect{opacity:.12}
+.zone text{font:600 15px Manrope,sans-serif;fill:var(--mute)}
+.zone.on text{fill:var(--heat)}
+.tag{font:600 13px Manrope,sans-serif}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:16px}
+.thr{flex:1 1 260px;display:grid;gap:4px}
+.thr label{font-weight:700;display:flex;justify-content:space-between}
+.thr label span{color:var(--mute);font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--heat);font-size:16px;margin:0}
+button{font:700 16px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,.zone:focus-visible{outline:3px solid var(--air);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{border-width:1px;font-weight:600;padding:0 14px}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:16px;background:var(--line);border-radius:12px;overflow:hidden}
+.read div{background:var(--bg);padding:12px 14px}
+.read b{display:block;font:700 clamp(20px,2.6vw,30px)/1.1 Unbounded,sans-serif}
+.read span{font-size:13px;color:var(--mute)}
+@media(max-width:560px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+aside{background:var(--panel);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+aside .num{font:700 15px Manrope,sans-serif;color:var(--heat)}
+aside h3{font-size:clamp(22px,2.4vw,30px);font-weight:700}
+aside p{font-size:16.5px}
+aside .fact{border-top:1px solid var(--line);padding-top:12px;font-weight:600}
+aside .fact b{font:700 26px Unbounded,sans-serif;display:block;color:var(--heat)}
+.nav{display:flex;gap:8px;margin-top:auto}
+.nav button{flex:1}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden}
+.steps button{all:unset;box-sizing:border-box;background:var(--bg);padding:18px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:44px}
+.steps button:focus-visible{outline:3px solid var(--air);outline-offset:-3px}
+.steps button.on{background:var(--panel)}
+.steps i{font-style:normal;font:700 28px Unbounded,sans-serif;color:var(--heat)}
+.steps strong{font-size:17px}
+.steps span{color:var(--mute);font-size:15px}
+.dark{background:light-dark(#0d1b2a,#080b0e);color:#e9eef3}
+.dark .lead,.dark .note{color:#a9b6c3}
+.chart{display:grid;gap:22px;margin-top:8px}
+.chart h3{margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;align-items:center;padding:5px 0}
+.row span{font-size:15px}
+.bar{height:26px;border-radius:4px;position:relative;display:flex;align-items:center}
+.bar em{font-style:normal;font-weight:700;font-size:14px;position:absolute;left:calc(100% + 8px);white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px 32px}
+.figs b{font:700 clamp(30px,4vw,46px)/1 Unbounded,sans-serif;color:var(--heat);display:block;margin-bottom:8px}
+.figs p{color:var(--mute)}
+.spools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:28px}
+.spools div{border-left:6px solid var(--c);padding-left:16px}
+.spools strong{display:block;font-size:18px;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="band">
+<div class="wrap">
+<header>
+<div>
+<h1>Како работи млазен мотор</h1>
+<p class="lead">Турбофан моторот вшмукува воздух, го стиска, во него согорува гориво и го исфрла назад многу побрзо отколку што влегол. Таа разлика во брзината е потисокот што го турка авионот напред.</p>
+</div>
+</header>
+
+<div class="hero">
+<div>
+<div class="stage-wrap">
+<svg id="eng" viewBox="0 0 1000 440" role="img" aria-label="Пресек на турбофан мотор со проток на воздух">
+<defs>
+<linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m1)"/><stop offset="1" style="stop-color:var(--m2)"/></linearGradient>
+<linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m2)"/><stop offset="1" style="stop-color:var(--m3)"/></linearGradient>
+<radialGradient id="gF"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffb020"/><stop offset="1" stop-color="#ff4a1c" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="zones"></g>
+<g id="body"></g>
+<g id="flame"></g>
+<g id="blades"></g>
+<g id="parts"></g>
+<g id="labels"></g>
+</svg>
+</div>
+<div class="ctrl">
+<div class="thr">
+<label for="thr">Лост за гас <span id="thrTxt">Крстарење</span></label>
+<input id="thr" type="range" min="0" max="100" value="70">
+</div>
+<div class="presets" role="group" aria-label="Режими">
+<button data-p="0">Празен од</button>
+<button data-p="70">Крстарење</button>
+<button data-p="100">Полетување</button>
+</div>
+<button id="play" aria-pressed="false">Пауза</button>
+</div>
+<div class="read">
+<div><b id="rN1">–</b><span>Вртежи на вентилаторот N1</span></div>
+<div><b id="rT">–</b><span>Потисок</span></div>
+<div><b id="rE">–</b><span>Температура на издувните гасови</span></div>
+<div><b id="rF">–</b><span>Потрошувачка на гориво</span></div>
+</div>
+<p class="note">Бројките се приближни, за мотор од класата на патнички авион со еден коридор (~130 kN на полетување).</p>
+</div>
+
+<aside id="info" aria-live="polite">
+<span class="num" id="iNum"></span>
+<h3 id="iTitle"></h3>
+<p id="iText"></p>
+<p class="fact" id="iFact"></p>
+<div class="nav"><button id="prev">Претходно</button><button id="next">Следно</button></div>
+</aside>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Пет чекори: вшмукај, стисни, запали, издувај</h2>
+<div class="steps" id="steps"></div>
+</div>
+</section>
+
+<section class="band dark">
+<div class="wrap">
+<h2>Притисокот и температурата низ јадрото</h2>
+<p class="lead" style="margin-top:0;margin-bottom:24px">Компресорот го зголемува притисокот околу 40 пати. Горењето додава топлина, турбината ја зема назад потребната енергија за да го врти компресорот, а остатокот станува млаз.</p>
+<div class="cols chart">
+<div><h3>Притисок (бар)</h3><div id="cP"></div></div>
+<div><h3>Температура (°C)</h3><div id="cT"></div></div>
+</div>
+<p class="note" style="margin-top:20px">Приближни вредности при полетување, на ниво на морето.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Две вратила, една машина</h2>
+<p class="lead" style="margin-top:0">Во моторот се вртат две вратила, едно во друго, со различна брзина. Секоја турбина го врти делот пред неа со кој е поврзана.</p>
+<div class="spools">
+<div style="--c:var(--lp)"><strong>Нископритисно вратило</strong><p>Турбината на низок притисок (последните степени) го врти големиот вентилатор и првите степени на компресорот. Се врти побавно, за врвовите на вентилаторот да не надминат звучна брзина премногу.</p></div>
+<div style="--c:var(--hp)"><strong>Високопритисно вратило</strong><p>Турбината на висок притисок, веднаш зад комората, го врти компресорот на висок притисок. Ова вратило е пократко, полесно и се врти многу побрзо.</p></div>
+</div>
+<div class="figs" style="margin-top:48px">
+<div><b>~10 : 1</b><p>Бајпас однос: на секој килограм воздух низ јадрото, околу десет минуваат покрај него.</p></div>
+<div><b>~80 %</b><p>Од потисокот доаѓа од вентилаторот и бајпас воздухот, а не од врелиот млаз.</p></div>
+<div><b>~40 : 1</b><p>Вкупен однос на притисок помеѓу влезот и излезот од компресорот.</p></div>
+<div><b>~1500 °C</b><p>Гасови на влезот во турбината, над точката на топење на легурите. Лопатките се ладат со воздух од компресорот.</p></div>
+</div>
+<p class="note" style="margin-top:20px">Приближни вредности за модерни турбофан мотори на патнички авиони.</p>
+</div>
+</section>
+
+<script>
+{
+const CY=220, svg=document.getElementById('eng'), NS='http://www.w3.org/2000/svg';
+const T=(tab,x)=>{if(x<=tab[0][0])return tab[0][1];for(let i=1;i<tab.length;i++){const[a,b]=[tab[i-1],tab[i]];if(x<=b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);}return tab[tab.length-1][1];};
+// radii from the centreline
+const nacIn=[[40,150],[90,142],[130,140],[700,118],[770,108]], nacOut=[[40,156],[70,170],[130,174],[500,160],[770,112]];
+const cowl=[[180,66],[260,88],[520,86],[700,78],[770,72],[860,48]];
+const core=[[0,60],[180,62],[260,78],[470,50],[490,64],[570,64],[700,72],[860,44],[1000,44]];
+const hub=[[0,0],[60,0],[100,22],[130,30],[200,36],[470,40],[570,38],[700,34],[760,30],[900,0],[1000,0]];
+const bypTop=[[0,150],[40,150],[90,142],[130,140],[700,118],[770,108],[1000,108]];
+const bypBot=[[0,68],[180,68],[260,90],[520,88],[700,80],[770,74],[860,50],[1000,48]];
+
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;};
+const band=(inner,outer,x0,x1,sign,step=5)=>{const top=[],bot=[];for(let x=x0;x<=x1;x+=step){top.push([x,CY-sign*T(outer,x)]);bot.push([x,CY-sign*T(inner,x)]);}return 'M'+top.map(p=>p.join(',')).join('L')+'L'+bot.reverse().map(p=>p.join(',')).join('L')+'Z';};
+
+// stages
+const S=[
+ {n:'Вентилатор',x0:40,x1:180,short:'Вшмукува огромна количина воздух',
+  t:'Големиот преден вентилатор вшмукува стотици килограми воздух во секунда. Само мал дел оди во јадрото; поголемиот дел минува околу него низ бајпас каналот и дава најголем дел од потисокот. Затоа модерните мотори се потивки и поштедливи.',
+  f:['~10 : 1','воздух околу јадрото наспроти низ него']},
+ {n:'Компресор',x0:180,x1:475,short:'Стиска го воздухот',
+  t:'Десетина редови ротирачки и неподвижни лопатки го туркаат воздухот во сè потесен простор. Ротирачките лопатки му даваат брзина, неподвижните ја претвораат брзината во притисок. Само од стискањето воздухот се загрева на околу 600 °C.',
+  f:['~40×','поголем притисок на излезот']},
+ {n:'Комора за согорување',x0:475,x1:570,short:'Гориво + воздух = топлина',
+  t:'Во стиснатиот воздух се вбризгува керозин кој гори непрекинато, како пламен на шпорет кој никогаш не се гаси. Притисокот останува речиси ист, но температурата скока, а гасот се шири и забрзува.',
+  f:['~1500 °C','на излезот од комората']},
+ {n:'Турбина',x0:570,x1:760,short:'Ја враќа енергијата назад',
+  t:'Врелите гасови удираат во турбинските лопатки и ги вртат. Првите степени го вртат компресорот на висок притисок, а задните го вртат вентилаторот, преку две вратила едно во друго. Тука гасот губи притисок и температура.',
+  f:['~15 000','вртежи во минута на високопритисното вратило']},
+ {n:'Млазник',x0:760,x1:1000,short:'Брз млаз назад, авион напред',
+  t:'Остатокот од енергијата излегува како брз млаз, заедно со ладниот бајпас воздух. Моторот го турка воздухот назад, а воздухот го турка моторот напред: трет Њутнов закон. Потисокот зависи од тоа колку воздух и колку побрзо излегува.',
+  f:['~80 %','од потисокот е од ладниот бајпас воздух']}
+];
+
+// stage zones + labels
+const zg=document.getElementById('zones');
+S.forEach((s,i)=>{const g=el('g',{class:'zone',tabindex:0,role:'button','aria-label':s.n},zg);el('rect',{x:s.x0,y:10,width:s.x1-s.x0,height:420,rx:8},g);
+ const t=el('text',{x:(s.x0+s.x1)/2,y:30,'text-anchor':'middle'},g);t.textContent=s.n==='Комора за согорување'?'Комора':s.n;
+ g.addEventListener('click',()=>pick(i));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i);}});s.g=g;});
+
+// body
+const bg=document.getElementById('body');
+for(const sg of[1,-1]){
+ el('path',{d:band(nacIn,nacOut,40,770,sg),fill:'url(#gN)'},bg);
+ el('path',{d:band(core,cowl,180,860,sg),fill:'url(#gC)'},bg);
+ el('path',{d:band([[0,0],[1000,0]],hub,60,900,sg),fill:'var(--hub)'},bg);
+}
+// combustor liner + fuel injectors
+for(const sg of[1,-1]){
+ el('rect',{x:482,y:CY-sg*60-(sg>0?0:4),width:4,height:4,fill:'var(--m3)'},bg);
+ el('path',{d:`M486,${CY-sg*56} L560,${CY-sg*58} M486,${CY-sg*44} L560,${CY-sg*44}`,stroke:'var(--m3)','stroke-width':1.5,fill:'none'},bg);
+}
+// flames
+const fg=document.getElementById('flame'), flames=[];
+for(const sg of[1,-1])flames.push(el('ellipse',{cx:520,cy:CY-sg*51,rx:34,ry:8,fill:'url(#gF)'},fg));
+
+// shafts
+const pg=document.getElementById('parts');
+el('rect',{x:120,y:CY-5,width:640,height:10,rx:3,fill:'var(--lp)'},pg);
+el('rect',{x:260,y:CY-13,width:350,height:5,rx:2,fill:'var(--hp)'},pg);
+el('rect',{x:260,y:CY+8,width:350,height:5,rx:2,fill:'var(--hp)'},pg);
+
+// rotors and stators
+const R=[]; // {x,h,t,n,w,sp,lines}
+const addR=(x,h,t,n,w,sp)=>R.push({x,h,t,n,w,sp});
+addR(130,30,138,22,16,'lp');
+[210,235].forEach(x=>addR(x,37,T(core,x)-2,14,7,'lp'));
+for(let x=282;x<=460;x+=30)addR(x,39,T(core,x)-1,16,7,'hp');
+[585,610].forEach(x=>addR(x,38,T(core,x)-1,16,8,'hp'));
+[645,672,699,726].forEach(x=>addR(x,35,T(core,x)-1,16,8,'lp'));
+const blg=document.getElementById('blades');
+// stators (fixed)
+const stx=[168,222,248,...[296,326,356,386,416,446,472],597,622,658,685,712,740];
+stx.forEach(x=>{const tip=x<180?T(nacIn,x):T(core,x),root=x<180?T(cowl,180):T(hub,x);
+ for(const sg of[1,-1])el('line',{x1:x,x2:x,y1:CY-sg*root,y2:CY-sg*tip,stroke:'var(--m3)','stroke-width':3,opacity:.55},blg);});
+R.forEach(r=>{r.l=[];for(let i=0;i<r.n;i++)r.l.push(el('line',{x1:r.x,x2:r.x,stroke:r.sp==='lp'?'var(--lp)':'var(--hp)','stroke-width':r.w,'stroke-linecap':'round'},blg));});
+
+// in-place labels
+const lg=document.getElementById('labels');
+const lab=(x,y,txt,c,anchor='start')=>{const t=el('text',{x,y,class:'tag',fill:c,'text-anchor':anchor},lg);t.textContent=txt;};
+lab(120,428,'Бајпас воздух (ладен)','var(--air)');
+lab(690,CY+150,'Нископритисно вратило','var(--lp)','middle');
+lab(435,CY+186,'Високопритисно вратило','var(--hp)','middle');
+
+// particles
+const PG=el('g',{});
+const P=[];const mk=(type)=>({type,x:Math.random()*1000,u:.12+Math.random()*.76,s:Math.random()<.5?1:-1,e:null});
+for(let i=0;i<120;i++)P.push(mk('b'));for(let i=0;i<80;i++)P.push(mk('c'));
+P.forEach(p=>p.e=el('circle',{r:p.type==='b'?2.4:2.8},PG));
+svg.insertBefore(PG,blg);
+const tempAt=x=>T([[0,15],[130,50],[200,90],[470,600],[490,700],[560,1500],[600,1300],[760,650],[1000,450]],x);
+const stops=[[15,[47,123,240]],[300,[120,110,230]],[600,[245,166,35]],[1000,[255,106,28]],[1500,[232,22,12]]];
+const col=t=>{let i=1;while(i<stops.length-1&&t>stops[i][0])i++;const[a,b]=[stops[i-1],stops[i]];const k=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0])));return`rgb(${a[1].map((v,j)=>Math.round(v+(b[1][j]-v)*k)).join(',')})`;};
+const vC=[[0,1],[470,.75],[570,1.1],[760,1.7],[1000,2.2]], vB=[[0,1],[770,1.25],[1000,1.35]];
+
+// state
+const st=Object.assign({t:70,stage:0,run:!matchMedia('(prefers-reduced-motion: reduce)').matches},window.claude?.hot?.data||{});
+const thr=document.getElementById('thr'),play=document.getElementById('play');
+window.claude?.hot?.snapshot?.(()=>({t:st.t,stage:st.stage,run:st.run}));
+
+// steps list
+const stepsEl=document.getElementById('steps');
+stepsEl.innerHTML=S.map((s,i)=>`<button data-i="${i}"><i>${i+1}</i><strong>${s.n}</strong><span>${s.short}</span></button>`).join('');
+stepsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);document.getElementById('eng').scrollIntoView({behavior:'smooth',block:'center'});}});
+
+function pick(i){st.stage=(i+S.length)%S.length;const s=S[st.stage];
+ document.getElementById('iNum').textContent=`Чекор ${st.stage+1} од ${S.length}`;
+ document.getElementById('iTitle').textContent=s.n;document.getElementById('iText').textContent=s.t;
+ const f=document.getElementById('iFact');f.innerHTML='';const b=document.createElement('b');b.textContent=s.f[0];f.append(b,s.f[1]);
+ S.forEach((z,j)=>z.g.classList.toggle('on',j===st.stage));
+ stepsEl.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===st.stage));}
+document.getElementById('prev').onclick=()=>pick(st.stage-1);
+document.getElementById('next').onclick=()=>pick(st.stage+1);
+
+function setT(v){st.t=+v;thr.value=st.t;const k=st.t/100;
+ document.getElementById('thrTxt').textContent=k<.25?'Празен од':k<.85?'Крстарење':'Полетување';
+ document.getElementById('rN1').textContent=Math.round(22+78*k)+' %';
+ document.getElementById('rT').textContent=Math.round(130*(.04+.96*k**1.8))+' kN';
+ document.getElementById('rE').textContent=Math.round(450+450*k)+' °C';
+ document.getElementById('rF').textContent=(Math.round((400+4200*k**1.5)/10)*10).toLocaleString('mk-MK')+' kg/h';
+ flames.forEach(f=>{f.setAttribute('rx',14+26*k);f.setAttribute('cx',500+12*k);f.setAttribute('opacity',.45+.55*k);});}
+thr.addEventListener('input',e=>setT(e.target.value));
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setT(b.dataset.p));
+function setRun(r){st.run=r;play.textContent=r?'Пауза':'Пушти';play.setAttribute('aria-pressed',String(!r));if(r)requestAnimationFrame(loop);}
+play.onclick=()=>setRun(!st.run);
+
+let aLP=0,aHP=0,last=0;
+function draw(dt){const k=st.t/100;
+ aLP+=(.03+.11*k)*dt;aHP+=(.05+.16*k)*dt;
+ R.forEach(r=>{const a0=r.sp==='lp'?aLP:aHP;r.l.forEach((ln,i)=>{const a=a0+i*2*Math.PI/r.n,c=Math.cos(a),s=Math.sin(a);
+  ln.setAttribute('y1',CY-r.h*c);ln.setAttribute('y2',CY-r.t*c);ln.setAttribute('opacity',s>0?.95:.25);});});
+ const sp=(1.2+4.2*k)*dt;
+ P.forEach(p=>{p.x+=sp*T(p.type==='b'?vB:vC,p.x);if(p.x>1000){p.x=-Math.random()*40;p.u=.12+Math.random()*.76;}
+  let r,c,o=1;
+  if(p.type==='b'){const a=T(bypBot,p.x),b=T(bypTop,p.x);r=a+(b-a)*p.u;c='var(--air)';if(p.x>800)o=Math.max(0,1-(p.x-800)/200);}
+  else{const a=T(hub,p.x),b=T(core,p.x);r=a+(b-a)*(.1+.8*p.u);c=col(tempAt(p.x));if(p.x>880)o=Math.max(0,1-(p.x-880)/120);}
+  p.e.setAttribute('cx',p.x.toFixed(1));p.e.setAttribute('cy',(CY-p.s*r).toFixed(1));p.e.setAttribute('fill',c);p.e.setAttribute('opacity',o.toFixed(2));});
+ flames.forEach((f,i)=>f.setAttribute('ry',(7+Math.random()*2.5*(.4+k)).toFixed(1)));}
+function loop(ts){if(!st.run){last=0;return;}const dt=last?Math.min(3,(ts-last)/16.7):1;last=ts;draw(dt);requestAnimationFrame(loop);}
+
+// station charts
+const stn=['Влез','По вентилаторот','По компресорот','По комората','По турбина ВП','По турбина НП','Млазник'];
+const pr=[1,1.6,40,38,9,1.8,1], te=[15,55,600,1500,1000,650,600];
+const bars=(vals,max,unit,colf)=>stn.map((n,i)=>`<div class="row"><span>${n}</span><div class="bar" style="width:${Math.max(1.5,vals[i]/max*70)}%;background:${colf(i)}"><em>${vals[i].toLocaleString('mk-MK')} ${unit}</em></div></div>`).join('');
+document.getElementById('cP').innerHTML=bars(pr,40,'бар',()=>'#5b9dff');
+document.getElementById('cT').innerHTML=bars(te,1500,'°C',i=>col(te[i]));
+
+setT(st.t);pick(st.stage);draw(0);setRun(st.run);
+window.claude?.hot?.ready?.(d=>{if(d&&d.t!=null){setT(d.t);pick(d.stage||0);}});
+}
+</script>
+</body>
+</html>
